@@ -46,8 +46,14 @@ command -v neofetch >/dev/null && neofetch
 
 # Added by Windsurf
 [ -d /opt/homebrew/bin ] && export PATH="/opt/homebrew/bin:$PATH"
-export ANDROID_HOME=~/Library/Android/sdk
-export PATH=$PATH:$ANDROID_HOME/tools:$ANDROID_HOME/platform-tools
+
+# Android Studio puts the SDK in a different folder on macOS and Linux
+if [[ "$OSTYPE" == darwin* ]]; then
+  export ANDROID_HOME=$HOME/Library/Android/sdk
+else
+  export ANDROID_HOME=$HOME/Android/Sdk
+fi
+export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator
 
 # bun completions
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
