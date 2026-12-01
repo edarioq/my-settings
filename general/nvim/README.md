@@ -97,6 +97,9 @@ TelescopeSelection = { link = "Visual" }
   the cursor, in visual mode the selection. Type the new text and watch every
   match change, then `Enter` to apply or `Esc` to cancel. A number first limits
   it to that many lines from the cursor down: `4 Space r` covers four lines
+- `lua/config/keymaps.lua` also maps `Space g u` to show the current file's
+  changes since the last commit as one `+` / `-` diff in a popup. `q` closes
+  it. Unsaved edits are not included
 - `lua/config/autocmds.lua` reloads files changed outside Neovim, by git or
   another tool, when you switch buffers or pause. LazyVim alone only checks
   when the terminal regains focus. Buffers with unsaved changes still ask first

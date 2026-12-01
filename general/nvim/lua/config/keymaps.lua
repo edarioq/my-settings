@@ -37,3 +37,21 @@ vim.keymap.set("x", "<leader>r", function()
   local lines = vim.fn.getregion(vim.fn.getpos("v"), vim.fn.getpos("."), { type = vim.fn.mode() })
   return replace_in_file(table.concat(lines, "\n"))
 end, { expr = true, desc = "Replace selection in file" })
+
+-- Shows what the saved file changed since the last commit, as one +/- diff.
+vim.keymap.set("n", "<leader>gu", function()
+  local file = vim.api.nvim_buf_get_name(0)
+  local diff = vim.fn.systemlist({ "git", "-C", vim.fs.dirname(file), "diff", "HEAD", "--", file })
+  if vim.v.shell_error ~= 0 or #diff == 0 then
+    vim.notify("No changes since the last commit", vim.log.levels.INFO)
+    return
+  end
+  Snacks.win({
+    text = diff,
+    bo = { filetype = "diff", modifiable = false },
+    title = " " .. vim.fn.fnamemodify(file, ":t") .. " ",
+    border = "rounded",
+    width = 0.9,
+    height = 0.9,
+  })
+end, { desc = "Git Diff File (unified)" })
