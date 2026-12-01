@@ -12,6 +12,7 @@ Explain issues in simple and direct words. Avoid inflated wording and insider ja
 * **Zero repetition:** State points exactly once. Do not rephrase.
 * **High signal-to-noise:** Include only details that change a decision. Cut everything else.
 * **Ban em-dashes:** Do not use em-dashes (`—`) to structure text sentences.
+* **Short tables only:** In documents, use a table only when every cell is a few words, 5 to 10 at most. Wide tables full of sentences are hard to read. When a cell needs more, use bullets with a bold lead-in, a short section per item, or a numbered task list (`1. [ ]`) for steps.
 * **Scope:** Applies to code reviews, findings, explanations, chat replies, and documents.
 * **Explanations:** Explain complicated things with a picture the reader can see, not a story. Walk through who does what, in order: "Imagine the guest scanning the slip, then the owner claiming it, then the score arriving a minute later." When the flow has more than a few steps, draw it as a small diagram or a step table.
 * **No noise**: Cut filler commentary and speculative asides.
