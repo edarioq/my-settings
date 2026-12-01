@@ -22,12 +22,19 @@ Arguments: `$ARGUMENTS`. The first is the PR link or number; an optional second 
    - a later PR in the stack fixes it;
    - the PR description accepts it as a risk, for a reason that holds;
    - the code shows it is wrong or would not matter (for example, an event left out on purpose).
+
+   For every finding that stays, work out where it comes from by checking the base branch, not from memory:
+   - **This PR**: the base branch does not have the problem.
+   - **Pre-existing**: the base branch has the same problem. Code the PR only moved or renamed counts here, even though it shows in the diff.
+   - **Made worse**: the base branch has the problem, and the PR makes it worse, or copies it or makes it reachable in another place.
+
+   Compare with `git diff origin/<base>...<sha>` and `git show origin/<base>:<path>`. When the finding is about what the code does at run time and reading does not settle it, reproduce it on the base branch in a throwaway worktree and remove the worktree after. If it still cannot be settled, use **Unclear** and say why in the finding.
 5. Reply in chat, following `~/.claude/CLAUDE.md`:
    - One sentence: whether the PR is ready and why.
    - The findings, numbered 1 to N across three groups: **Must fix**, **Should fix**, **Minor**. Each gets a bold short title, `file:line`, and one or two short sentences: what goes wrong, then the fix. Use a small good/bad code pair where it helps.
    - **Left out**: one line per dropped finding with the reason.
    - What was not run (tests, `arch:check`, and so on).
-   - **Keep or drop**: after the full review, a table with one row per numbered finding (`#`, `Keep?`, `Why`), keeps first. It adds to the review and never replaces it. Keep every finding about correctness or stale docs. Drop one that can never cause an error or a wrong result, such as a label, a test name, duplicated code or a weak test. Give the reason in one short clause.
+   - **Keep or drop**: after the full review, a table with one row per numbered finding (`#`, `Keep?`, `From`, `Why`), keeps first. `From` is `This PR`, `Pre-existing`, `Made worse` or `Unclear`, from step 4. Where a finding comes from does not decide `Keep?`. The table adds to the review and never replaces it. Keep every finding about correctness or stale docs. Drop one that can never cause an error or a wrong result, such as a label, a test name, duplicated code or a weak test. Give the reason in one short clause, and when a pre-existing finding is better fixed in its own PR, say so there.
    - Last line: `Post with /pprr <numbers> or fix with /fprr <numbers>.`
 
    Write the whole reply in the chat yourself: the full review first, then the table. Do not shorten the review into the table.
