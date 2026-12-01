@@ -103,3 +103,4 @@ zsh_plugins=/opt/homebrew/share
 # Must be sourced last so it can wrap every key binding defined above
 [ -s "$zsh_plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ] && source "$zsh_plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 unset zsh_plugins
+eval "$(direnv hook zsh)"
