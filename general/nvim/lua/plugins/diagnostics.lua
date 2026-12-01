@@ -92,6 +92,11 @@ local function render(bufnr)
   end
   vim.api.nvim_buf_clear_namespace(bufnr, ns, 0, -1)
 
+  -- Extra lines on one side of a diff push it out of line with the other side
+  if vim.t.codediff_open then
+    return
+  end
+
   local win = vim.api.nvim_get_current_win()
   if vim.api.nvim_win_get_buf(win) ~= bufnr or not shown[bufnr] then
     return
@@ -210,6 +215,24 @@ vim.api.nvim_create_autocmd({ "CursorMoved", "WinScrolled", "WinResized", "BufEn
     end
   end,
 })
+local function render_all()
+  for bufnr in pairs(shown) do
+    render(bufnr)
+  end
+end
+vim.api.nvim_create_autocmd("User", {
+  group = group,
+  pattern = { "CodeDiffOpen", "CodeDiffClose" },
+  callback = function(args)
+    -- Close also fires after the tab is already gone
+    if vim.api.nvim_tabpage_is_valid(args.data.tabpage) then
+      vim.t[args.data.tabpage].codediff_open = args.match == "CodeDiffOpen" or nil
+    end
+    render_all()
+  end,
+})
+-- Messages drawn in another tab stay in the buffer, so clear them here too
+vim.api.nvim_create_autocmd("TabEnter", { group = group, callback = render_all })
 vim.api.nvim_create_autocmd("BufWipeout", {
   group = group,
   callback = function(args)

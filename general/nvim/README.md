@@ -66,7 +66,18 @@ TelescopeSelection = { link = "Visual" }
 
 - `lua/plugins/diagnostics.lua` shows the cursor line's errors below the line,
   wrapped to the window. Neovim's own version cuts off long messages near the
-  right edge
+  right edge. It is off inside CodeDiff, where the extra lines would push the
+  two sides out of line
+- `lua/plugins/lazygit.lua` makes lazygit (`Space g g`) fill the window and
+  narrows its side lists, so the diff gets more room
+- `lua/plugins/codediff.lua` adds [CodeDiff](https://github.com/esmuellert/codediff.nvim)
+  on `Space g v`. It lists changed files next to a side-by-side diff. `]c` goes
+  to the next change, `]f` to the next file, `t` switches to an inline diff,
+  `-` stages the file, `Space g e` hides the file list, `g?` shows every key and
+  `q` closes it. It downloads a small prebuilt library on first use. Inside it
+  the buffer bar is empty and the keys that switch or close buffers do nothing,
+  because they would break its panes. Closing it drops the files it opened from
+  the buffer list, except ones with unsaved changes
 - `lua/plugins/biome.lua` checks every supported file with
   [Biome](https://biomejs.dev), but only formats in projects that use Biome.
   It expects `biome` on `PATH` and does not install it through Mason

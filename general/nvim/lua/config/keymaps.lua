@@ -8,6 +8,22 @@ vim.keymap.set("n", "<A-w>", function()
   Snacks.bufdelete()
 end, { desc = "Close buffer" })
 
+-- Closing or replacing a buffer inside CodeDiff breaks its panes, so these keys
+-- do nothing there.
+for _, key in ipairs({ "<A-w>", "<leader>bd", "<leader>bo", "<leader>bD", "<leader>bb", "<leader>`" }) do
+  local map = vim.fn.maparg(key, "n", false, true)
+  vim.keymap.set("n", key, function()
+    if vim.t.codediff_open then
+      return
+    end
+    if map.callback then
+      map.callback()
+    else
+      vim.cmd(map.rhs:match("^<[Cc]md>(.*)<[Cc][Rr]>$"))
+    end
+  end, { desc = map.desc })
+end
+
 -- Like Cmd+Shift+L in VS Code: prefill a file-wide replace with the cursor
 -- where the new text goes, so every match changes live while typing.
 -- With a count, only this line and the lines below it change: 4<leader>r
