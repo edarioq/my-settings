@@ -91,6 +91,10 @@ TelescopeSelection = { link = "Visual" }
 - `lua/plugins/inlay-hints.lua` turns off inlay hints, the grey type and
   parameter names the language server adds inside the code. `Space u h` still
   turns them on for the current buffer
+- `lua/plugins/explorer.lua` shows the file explorer's preview over the editor
+  area instead of in a small panel under the file list. In the explorer
+  (`Space e`), `P` turns the preview on, and moving through the list shows
+  each file without opening it as a buffer. `l` or `Enter` opens it for real
 - `lua/plugins/neo-tree.lua` shows dotfiles and gitignored files in the tree
 - `lua/plugins/remote-ssh.lua` adds [remote-nvim](https://github.com/amitds1997/remote-nvim.nvim)
   for editing on remote machines over SSH (`:RemoteStart`)
