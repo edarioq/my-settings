@@ -93,6 +93,7 @@ gg-review() {
 # Prompt (theme: ~/.config/starship.toml)
 command -v starship >/dev/null && eval "$(starship init zsh)"
 command -v rbenv >/dev/null && eval "$(rbenv init - zsh)"
+command -v direnv >/dev/null && eval "$(direnv hook zsh)"
 
 # Homebrew puts the plugins below in /opt/homebrew/share, apt in /usr/share
 zsh_plugins=/opt/homebrew/share
@@ -103,4 +104,3 @@ zsh_plugins=/opt/homebrew/share
 # Must be sourced last so it can wrap every key binding defined above
 [ -s "$zsh_plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ] && source "$zsh_plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 unset zsh_plugins
-eval "$(direnv hook zsh)"

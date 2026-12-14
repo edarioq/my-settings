@@ -9,5 +9,6 @@ curl
 build-essential
 ripgrep
 fd-find
+direnv
 neofetch
 fontconfig
