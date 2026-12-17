@@ -1,6 +1,6 @@
 ---
 name: c
-description: Commit the open changes, push them, open a pull request against the named base branch and answer the CodeRabbit threads that /fprr fixed. Run only when the user types /c <base-branch>, optionally with no-verify to skip git hooks.
+description: Commit the open changes, push them, open a pull request against the named base branch and answer the review comments that /fprr fixed. Run only when the user types /c <base-branch>, optionally with no-verify to skip git hooks.
 argument-hint: <base-branch> [no-verify]
 disable-model-invocation: true
 ---
@@ -30,7 +30,10 @@ Arguments: `$ARGUMENTS`. The first is the base branch the PR targets. An optiona
    - Title: the commit subject for a single commit, or a plain summary of `git log origin/<base>..HEAD` for several.
    - Body: fill in the repo's PR template (`.github/pull_request_template.md` or `.github/PULL_REQUEST_TEMPLATE/`) when there is one. Otherwise say what changed and why in a few short sentences. Name only checks that actually ran. Write it to a file in the scratchpad.
    - Run `gh pr create --base <base> --head <branch> --title "<title>" --body-file <file>`.
-8. Answer CodeRabbit. Skip this step unless this conversation has a `/fprr` reply for this PR with `CR` lines. For each **Fixed** `CR` line whose link ends in `#discussion_r<id>`, post one reply with `gh api -X POST repos/<o>/<r>/pulls/<n>/comments/<id>/replies -f body="<text>"`, following `~/.claude/CLAUDE.md`. The text is `Fixed in <short sha>.` plus what changed, in one sentence. Post it only when the fix is in the pushed commits. Otherwise skip it and say so.
+8. Answer the reviewers. Skip this step unless this conversation has a `/fprr` reply for this PR with `R` lines. For each **Fixed** `R` line, reply with `Fixed in <short sha>.` plus what changed, in one sentence, following `~/.claude/CLAUDE.md` and mentioning no one with `@`. Post it only when the fix is in the pushed commits. Otherwise skip it and say so.
+   - **A thread**, whose link ends in `#discussion_r<id>`: `gh api -X POST repos/<o>/<r>/pulls/<n>/comments/<id>/replies -f body="<text>"`.
+   - **A person's review body or conversation comment:** one comment in the PR conversation for all of them, quoting each point before its answer, with `gh pr comment <n> --body-file <file>`.
+   - **A bot's review body:** no reply.
 
-   `/fprr` already answered the **Not fixed** lines. `CR` lines from review bodies have no thread, so they get no reply. Skip a thread whose last comment is already from you. Never resolve a thread, because CodeRabbit resolves its own once it checks the reply.
-9. Reply with the branch, the commit subject, the PR link, any files left out in step 3, whether hooks ran or were skipped, and which `CR` threads got a reply.
+   `/fprr` already answered the **Not fixed** lines. Skip a comment already answered from your login (`gh api user --jq .login`), since that is also the user's. Never resolve a thread: CodeRabbit resolves its own once it checks the reply, and people resolve theirs.
+9. Reply with the branch, the commit subject, the PR link, any files left out in step 3, whether hooks ran or were skipped, and which `R` comments got a reply.
