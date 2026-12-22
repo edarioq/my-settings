@@ -5,7 +5,7 @@ Global context and preferences for [Claude Code](https://docs.anthropic.com/en/d
 | File            | Goes to                    | What it is                                                                                                                       |
 | --------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | `CLAUDE.md`     | `~/.claude/CLAUDE.md`      | Writing style and code commenting rules, loaded in every project                                                                |
-| `skills/`       | `~/.claude/skills/<name>/` | `/prr` reviews a PR in chat, `/pprr` posts chosen findings to it, `/fprr` fixes chosen ones, `/c` commits and opens a PR          |
+| `skills/`       | `~/.claude/skills/<name>/` | `/prr` reviews a PR in chat, `/pprr` posts chosen findings to it, `/fprr` fixes chosen ones, `/cprr` checks and fixes PR comments |
 | `standards/`    | nowhere                    | Project standards to copy into a project's `CLAUDE.md`                                                                          |
 | `settings.json` | `~/.claude/settings.json`  | Model, effort level, theme, fullscreen TUI, no co-author trailer, hooks for `hooks/`                                             |
 | `hooks/`        | `~/.claude/hooks/<name>`   | **Temporary workaround:** shows Claude Code's progress bar inside tmux. See below                                               |

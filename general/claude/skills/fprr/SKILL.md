@@ -34,7 +34,7 @@ Items are numbers from the latest `/prr` list in this conversation, each with op
 7. Run the project's checks that cover the changed files: tests, type check, lint. Fix anything the change broke.
 8. Do not commit or push. Reply to each `R` comment, following `~/.claude/CLAUDE.md` and mentioning no one with `@`:
    - **Not fixed:** reply now, with the reason in one sentence.
-   - **Fixed:** reply once the fix is pushed, because a reviewer reads the branch and the fix is not on it yet. When the fixes are pushed later in this conversation, by `/c` or by a request such as "commit and push", reply then with `Fixed in <short sha>.` and what changed, in one sentence.
+   - **Fixed:** reply once the fix is pushed, because a reviewer reads the branch and the fix is not on it yet. When the fixes are pushed later in this conversation, after a request such as "commit and push", reply then with `Fixed in <short sha>.` and what changed, in one sentence.
 
    Where the reply goes:
    - **A thread:** take `<id>` from the link ending in `#discussion_r<id>` and run `gh api -X POST repos/<o>/<r>/pulls/<n>/comments/<id>/replies -f body="<text>"`.
