@@ -1,3 +1,6 @@
+-- Biome checks a project only when the project chose it: a biome.json, or
+-- Biome in package.json. Elsewhere its defaults are not the project's rules,
+-- and ESLint or Prettier (the LazyVim extras) start from their own configs.
 local function project_uses_biome(root)
   if vim.uv.fs_stat(root .. "/biome.json") or vim.uv.fs_stat(root .. "/biome.jsonc") then
     return true
@@ -14,34 +17,13 @@ return {
         biome = {
           -- Already installed with Homebrew; don't let Mason add a second copy
           mason = false,
-          -- nvim-lspconfig only starts Biome when the project has a biome.json
-          -- or lists Biome in package.json. Check every supported file with
-          -- Biome's defaults instead, the way the VS Code extension does.
           root_dir = function(bufnr, on_dir)
             local markers = { { "biome.json", "biome.jsonc" }, { "package.json" }, { ".git" } }
-            on_dir(vim.fs.root(bufnr, markers) or vim.fn.getcwd())
-          end,
-          -- Format-on-save falls back to any LSP that can format, so without
-          -- this Biome would restyle files in projects that never chose it.
-          -- Biome announces formatting both at startup and again right after,
-          -- so both places need the same check.
-          on_init = function(client)
-            if not project_uses_biome(client.root_dir) then
-              client.server_capabilities.documentFormattingProvider = false
-              client.server_capabilities.documentRangeFormattingProvider = false
+            local root = vim.fs.root(bufnr, markers)
+            if root and project_uses_biome(root) then
+              on_dir(root)
             end
           end,
-          handlers = {
-            ["client/registerCapability"] = function(err, params, ctx)
-              local client = vim.lsp.get_client_by_id(ctx.client_id)
-              if client and not project_uses_biome(client.root_dir) then
-                params.registrations = vim.tbl_filter(function(registration)
-                  return not registration.method:lower():find("formatting")
-                end, params.registrations)
-              end
-              return vim.lsp.handlers["client/registerCapability"](err, params, ctx)
-            end,
-          },
         },
       },
     },
