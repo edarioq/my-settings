@@ -19,6 +19,7 @@ Items are numbers from the latest `/prr` list in this conversation, each with op
 4. Write each comment in the **Code Review Comments** style of `~/.claude/CLAUDE.md`: as short as possible, in the simplest words. Before posting, reread each comment as someone who has not opened the code, and rewrite any sentence they would have to decode. Read the exact lines at the head SHA before writing code:
    - A `suggestion` block must replace the anchored lines exactly, with the file's indentation. An empty `suggestion` block deletes them.
    - Otherwise use a language block with only the lines that change.
+   - For a weak or missing test, name the mistake that would still pass and show the assertion that catches it. Do not label it `Nit:`.
 5. Anchor every comment on RIGHT-side lines inside a diff hunk. Read the hunk ranges from `gh pr diff <n>`. A multi-line comment needs `start_line`, `line`, `start_side` and `side`. When the problem is outside the diff, anchor on the nearest related changed line and name the real `file:line` in the text.
 6. Build the payload with a script in the scratchpad, then post one review:
 
