@@ -80,6 +80,10 @@ link general/kitty/kitty.conf         "$HOME/.config/kitty/kitty.conf"
 link general/kitty/current-theme.conf "$HOME/.config/kitty/current-theme.conf"
 link general/alacritty/alacritty.toml "$HOME/.config/alacritty/alacritty.toml"
 link general/ghostty/config.ghostty   "$HOME/.config/ghostty/config.ghostty"
+# lazygit's folder depends on the OS, so ask lazygit where it is
+if command -v lazygit >/dev/null; then
+  link general/lazygit/config.yml "$(lazygit -cd)/config.yml"
+fi
 
 link general/claude/CLAUDE.md       "$HOME/.claude/CLAUDE.md"
 # One link per skill, because Claude Code keeps its own synced skills in that folder

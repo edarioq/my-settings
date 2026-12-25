@@ -1,0 +1,8 @@
+gui:
+  # Branches, commits and the rest are tabs of the Files panel, so the list of
+  # changed files gets the whole height. ] and [ switch between the tabs.
+  sidePanels:
+    - [status]
+    - [files, branches, commits, stash, worktrees, submodules, remotes, tags, reflog]
+  # The diff gets the whole height too. @ opens the command log menu.
+  showCommandLog: false

@@ -69,7 +69,8 @@ TelescopeSelection = { link = "Visual" }
   right edge. It is off inside CodeDiff, where the extra lines would push the
   two sides out of line
 - `lua/plugins/lazygit.lua` makes lazygit (`Space g g`) fill the window and
-  narrows its side lists, so the diff gets more room
+  narrows its side lists, so the diff gets more room. The panel layout is in
+  `general/lazygit/config.yml`, because Snacks can't write it
 - `lua/plugins/codediff.lua` adds [CodeDiff](https://github.com/esmuellert/codediff.nvim)
   on `Space g v`. It lists changed files next to a side-by-side diff. `]c` goes
   to the next change, `]f` to the next file, `t` switches to an inline diff,
